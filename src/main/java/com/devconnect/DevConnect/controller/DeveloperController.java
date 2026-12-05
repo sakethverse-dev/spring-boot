@@ -2,6 +2,8 @@ package com.devconnect.DevConnect.controller;
 
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.service.DeveloperService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,7 +12,7 @@ import java.util.List;
 @RestController
 public class DeveloperController {
 
-    DeveloperService developerService;
+    private final DeveloperService developerService;
 
     public DeveloperController(DeveloperService developerService) {
         this.developerService = developerService;
@@ -35,8 +37,14 @@ public class DeveloperController {
     }
 
     @PostMapping
-    public Developer createDeveloper(@RequestBody Developer developer) {
-        return developerService.createDeveloper(developer);
+    public ResponseEntity<Developer> createDeveloper(@RequestBody Developer developer) {
+        Developer newDeveloper = developerService.createDeveloper(developer);
+
+        if (newDeveloper == null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(new Developer());
+        }
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(newDeveloper);
     }
 
 }

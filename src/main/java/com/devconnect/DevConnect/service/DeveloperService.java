@@ -14,4 +14,8 @@ public interface DeveloperService {
 
     Developer createDeveloper(Developer newDeveloper);
 
+    Developer getDeveloperByEmail(String email);
+
+    Developer getDeveloperByPhone(String phoneNo);
+
 }

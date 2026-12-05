@@ -17,26 +17,72 @@ public class ProjectServiceImpl implements ProjectService {
     private final AtomicLong counter = new AtomicLong(1);
 
     @Override
-    public Project createProject(Project newProject) {
-        newProject.setId(counter.getAndIncrement());
-        projectStore.put(newProject.getId(), newProject);
-        return newProject;
+    public List<Project> getAllProjects() {
+        return new ArrayList<>(projectStore.values());
     }
 
     @Override
-    public List<Project> getAllProjects() {
-        return new ArrayList<>(projectStore.values());
+    public Project getProjectById(Long id) {
+        return projectStore.get(id);
     }
 
     @Override
     public List<Project> getProjectsBySkill(String skill) {
         List<Project> projectsWithSkill = new ArrayList<>();
         for (Project project : projectStore.values()) {
-            if (project.getRequiredSkills() != null && project.getRequiredSkills().contains(skill)) {
+            if (project.getSkills() != null && project.getSkills().contains(skill)) {
                 projectsWithSkill.add(project);
             }
         }
         return projectsWithSkill;
+    }
+
+    @Override
+    public List<Project> getProjectsByDeveloperId(Long id) {
+        List<Project> developerProjects = new ArrayList<>();
+        for (Project project : projectStore.values()) {
+            if (id.equals(project.getOwnerId())) {
+                developerProjects.add(project);
+            }
+        }
+        return developerProjects;
+    }
+
+    @Override
+    public Project createProject(Project project) {
+        project.setProjectId(counter.getAndIncrement());
+        projectStore.put(project.getProjectId(), project);
+        return project;
+    }
+
+    @Override
+    public Project replaceProject(Long id, Project project) {
+        if (!projectStore.containsKey(id)) {
+            return null;
+        }
+        project.setProjectId(id);
+        projectStore.put(id, project);
+        return project;
+    }
+
+    @Override
+    public Project updateProject(Long id, Map<String, Object> updatedValues) {
+        Project existingProject = projectStore.get(id);
+        if (existingProject == null) {
+            return null;
+        }
+
+        if (updatedValues.containsKey("projectTitle")) {
+            existingProject.setProjectTitle((String) updatedValues.get("projectTitle"));
+        }
+        if (updatedValues.containsKey("description")) {
+            existingProject.setDescription((String) updatedValues.get("description"));
+        }
+        if (updatedValues.containsKey("githubUrl")) {
+            existingProject.setGithubUrl((String) updatedValues.get("githubUrl"));
+        }
+
+        return existingProject;
     }
 
 }

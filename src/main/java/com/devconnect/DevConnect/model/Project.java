@@ -5,40 +5,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Project {
-    private Long id;
-    private String title;
+
+    private Long projectId;
+    private String projectTitle;
     private String description;
-    private List<String> requiredSkills;
+    private List<String> skills;
     private Long ownerId;
+    private String githubUrl;
+    private List<Long> members;
     private LocalDateTime createdAt;
 
     public Project() {
         this.createdAt = LocalDateTime.now();
-        this.requiredSkills = new ArrayList<>();
+        this.skills = new ArrayList<>();
+        this.members = new ArrayList<>();
     }
 
-    public Project(String title, String description, Long ownerId) {
-        this.title = title;
-        this.description = description;
-        this.ownerId = ownerId;
-        this.createdAt = LocalDateTime.now();
-        this.requiredSkills = new ArrayList<>();
+    public Long getProjectId() {
+        return projectId;
     }
 
-    public Long getId() {
-        return id;
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public String getProjectTitle() {
+        return projectTitle;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
+    public void setProjectTitle(String projectTitle) {
+        this.projectTitle = projectTitle;
     }
 
     public String getDescription() {
@@ -49,19 +45,12 @@ public class Project {
         this.description = description;
     }
 
-    public List<String> getRequiredSkills() {
-        return requiredSkills;
+    public List<String> getSkills() {
+        return skills;
     }
 
-    public void setRequiredSkills(List<String> requiredSkills) {
-        this.requiredSkills = requiredSkills;
-    }
-
-    public void addRequiredSkill(String skill) {
-        if (this.requiredSkills == null) {
-            this.requiredSkills = new ArrayList<>();
-        }
-        this.requiredSkills.add(skill);
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 
     public Long getOwnerId() {
@@ -72,8 +61,27 @@ public class Project {
         this.ownerId = ownerId;
     }
 
+    public String getGithubUrl() {
+        return githubUrl;
+    }
+
+    public void setGithubUrl(String githubUrl) {
+        this.githubUrl = githubUrl;
+    }
+
+    public List<Long> getMembers() {
+        return members;
+    }
+
+    public void setMembers(List<Long> members) {
+        this.members = members;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-}
 
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}

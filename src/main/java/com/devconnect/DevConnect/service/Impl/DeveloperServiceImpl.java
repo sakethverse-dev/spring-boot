@@ -42,16 +42,41 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     public Developer createDeveloper(Developer newDeveloper) {
-        newDeveloper.setId(counter.getAndIncrement());
-        if (newDeveloper.getId() > 3) {
+        if (getDeveloperByEmail(newDeveloper.getEmail()) != null ||
+                getDeveloperByPhone(newDeveloper.getPhoneNumber()) != null) {
+            return null;
+        }
+
+        newDeveloper.setDeveloperId(counter.getAndIncrement());
+        if (newDeveloper.getDeveloperId() > 3) {
             newDeveloper.addSkill("React");
             newDeveloper.addSkill("Java");
         }
         newDeveloper.addSkill("JavaScript");
         newDeveloper.addSkill("Python");
         newDeveloper.addSkill("Numpy");
-        developerStore.put(newDeveloper.getId(), newDeveloper);
+        developerStore.put(newDeveloper.getDeveloperId(), newDeveloper);
         return newDeveloper;
+    }
+
+    @Override
+    public Developer getDeveloperByEmail(String email) {
+        for (Developer developer : developerStore.values()) {
+            if (developer.getEmail() != null && developer.getEmail().equals(email)) {
+                return developer;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Developer getDeveloperByPhone(String phoneNo) {
+        for (Developer developer : developerStore.values()) {
+            if (developer.getPhoneNumber() != null && developer.getPhoneNumber().equals(phoneNo)) {
+                return developer;
+            }
+        }
+        return null;
     }
 
 }
