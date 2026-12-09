@@ -3,19 +3,16 @@ package com.devconnect.DevConnect.service;
 import com.devconnect.DevConnect.model.Developer;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface DeveloperService {
 
     List<Developer> getAllDevelopers();
 
-    Developer getDeveloperById(Long developerId);
+    Optional<Developer> getDeveloperById(Long developerId);
 
     List<Developer> getDevelopersBySkill(String skill);
 
     Developer createDeveloper(Developer newDeveloper);
-
-    Developer getDeveloperByEmail(String email);
-
-    Developer getDeveloperByPhone(String phoneNo);
 
 }

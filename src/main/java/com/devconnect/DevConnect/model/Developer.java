@@ -28,11 +28,7 @@ public class Developer {
     private String bio;
 
     @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(
-            name = "developer_skills",
-            joinColumns = @JoinColumn(name = "id", referencedColumnName = "developer_id"),
-            foreignKey = @ForeignKey(name = "develepor_skills_developer_fk")
-    )
+    @CollectionTable(name = "developer_skills", joinColumns = @JoinColumn(name = "id", referencedColumnName = "developer_id"), foreignKey = @ForeignKey(name = "develepor_skills_developer_fk"))
     private List<String> skills;
 
     @Column(name = "linkedin_url")
