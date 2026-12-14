@@ -1,5 +1,6 @@
 package com.devconnect.DevConnect.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -27,9 +28,13 @@ public class Developer {
     @Column(name = "bio", nullable = false)
     private String bio;
 
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "developer_skills", joinColumns = @JoinColumn(name = "id", referencedColumnName = "developer_id"), foreignKey = @ForeignKey(name = "develepor_skills_developer_fk"))
-    private List<String> skills;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "developer_skills",
+            joinColumns = @JoinColumn(name = "developer_id"),
+            inverseJoinColumns = @JoinColumn(name = "skill_id")
+    )
+    private List<Skill> skills;
 
     @Column(name = "linkedin_url")
     private String linkedInURL;
@@ -37,11 +42,22 @@ public class Developer {
     @Column(name = "github_url")
     private String gitHubURL;
 
+    @Column(name = "years_of_experience")
+    private Double yearsOfExperience;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "update_at", nullable = false)
     private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "developer", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<ProjectMember> projectsEnrolled;
+
+    @OneToMany(mappedBy = "owner", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<Project> projectsOwned;
 
     @PrePersist
     protected void onCreate() {
@@ -104,18 +120,22 @@ public class Developer {
         this.bio = bio;
     }
 
-    public List<String> getSkills() {
+    public List<Skill> getSkills() {
         return skills;
     }
 
-    public void addSkills(List<String> skills) {
+    public void setSkills(List<Skill> skills) {
+        this.skills = skills;
+    }
+
+    public void addSkills(List<Skill> skills) {
         if (this.skills == null) {
             this.skills = new ArrayList<>();
         }
         this.skills.addAll(skills);
     }
 
-    public void addSkill(String skill) {
+    public void addSkill(Skill skill) {
         if (this.skills == null) {
             this.skills = new ArrayList<>();
         }
@@ -138,11 +158,39 @@ public class Developer {
         this.gitHubURL = gitHubURL;
     }
 
+    public Double getYearsOfExperience() {
+        return yearsOfExperience;
+    }
+
+    public void setYearsOfExperience(Double yearsOfExperience) {
+        this.yearsOfExperience = yearsOfExperience;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public List<ProjectMember> getProjectsEnrolled() {
+        return projectsEnrolled;
+    }
+
+    public void setProjectsEnrolled(List<ProjectMember> projectsEnrolled) {
+        this.projectsEnrolled = projectsEnrolled;
+    }
+
+    public List<Project> getProjectsOwned() {
+        return projectsOwned;
+    }
+
+    public void setProjectsOwned(List<Project> projectsOwned) {
+        this.projectsOwned = projectsOwned;
     }
 }

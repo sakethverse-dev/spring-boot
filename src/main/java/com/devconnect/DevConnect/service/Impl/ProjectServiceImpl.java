@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.service.Impl;
 
 import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.model.Skill;
 import com.devconnect.DevConnect.service.ProjectService;
 import org.springframework.stereotype.Service;
 
@@ -30,8 +31,13 @@ public class ProjectServiceImpl implements ProjectService {
     public List<Project> getProjectsBySkill(String skill) {
         List<Project> projectsWithSkill = new ArrayList<>();
         for (Project project : projectStore.values()) {
-            if (project.getSkills() != null && project.getSkills().contains(skill)) {
-                projectsWithSkill.add(project);
+            if (project.getTechStack() != null) {
+                for (Skill tech : project.getTechStack()) {
+                    if (tech.getName() != null && tech.getName().equalsIgnoreCase(skill)) {
+                        projectsWithSkill.add(project);
+                        break;
+                    }
+                }
             }
         }
         return projectsWithSkill;
@@ -41,7 +47,7 @@ public class ProjectServiceImpl implements ProjectService {
     public List<Project> getProjectsByDeveloperId(Long id) {
         List<Project> developerProjects = new ArrayList<>();
         for (Project project : projectStore.values()) {
-            if (id.equals(project.getOwnerId())) {
+            if (project.getOwner() != null && id.equals(project.getOwner().getDeveloperId())) {
                 developerProjects.add(project);
             }
         }
