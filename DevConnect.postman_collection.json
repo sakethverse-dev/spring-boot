@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "DevConnect API - Lab 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "App Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Saket\",\n  \"email\": \"saket@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Second year CS student building backend projects\",\n  \"githubUrl\": \"https://github.com/sakethverse-dev\",\n  \"linkedInUrl\": \"https://linkedin.com/in/saket\",\n  \"yearsOfExperience\": 1.5,\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Search Developers By Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=Java"
+          }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Saket Kumar\",\n  \"email\": \"saket@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Java and React developer\",\n  \"githubUrl\": \"https://github.com/sakethverse-dev\",\n  \"linkedInUrl\": \"https://linkedin.com/in/saket\",\n  \"yearsOfExperience\": 2.0,\n  \"skills\": [\"Java\", \"React\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio only using PATCH\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Backend\",\n  \"description\": \"Platform for students to find hackathon teammates\",\n  \"githubUrl\": \"https://github.com/sakethverse-dev/spring-boot\",\n  \"ownerId\": 1,\n  \"techStack\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Search Projects By Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=Java"
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developers/1"
+          }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect API v2\",\n  \"description\": \"Updated hackathon team finder backend\",\n  \"githubUrl\": \"https://github.com/sakethverse-dev/spring-boot\",\n  \"ownerId\": 1,\n  \"techStack\": [\"Java\", \"React\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description only using PATCH\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,24 +1,31 @@
 package com.devconnect.DevConnect.service;
 
-import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.dto.project.CreateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.PatchProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.ProjectResponse;
+import com.devconnect.DevConnect.dto.project.UpdateProjectRequestDTO;
 
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 public interface ProjectService {
 
-    List<Project> getAllProjects();
+    List<ProjectResponse> getAllProjects();
 
-    Project getProjectById(Long id);
+    Optional<ProjectResponse> getProjectById(Long id);
 
-    List<Project> getProjectsBySkill(String skill);
+    List<ProjectResponse> getProjectsBySkill(String skill);
 
-    List<Project> getProjectsByDeveloperId(Long id);
+    List<ProjectResponse> getProjectsByDeveloperId(Long developerId);
 
-    Project createProject(Project project);
+    ProjectResponse createProject(CreateProjectRequestDTO createProjectRequestDTO);
 
-    Project replaceProject(Long id, Project project);
+    ProjectResponse replaceProject(Long id, UpdateProjectRequestDTO updateProjectRequestDTO);
 
-    Project updateProject(Long id, Map<String, Object> updatedValues);
+    ProjectResponse updateProject(Long id, PatchProjectRequestDTO patchProjectRequestDTO);
+
+    boolean projectExists(Long id);
+
+    boolean developerExists(Long developerId);
 
 }
